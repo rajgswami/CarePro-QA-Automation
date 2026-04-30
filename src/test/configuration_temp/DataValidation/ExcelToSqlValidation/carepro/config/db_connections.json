@@ -1,0 +1,14 @@
+{
+    "qa": {
+        "server": "qasqlcore.headquarters.newcenturyhealth.com",
+        "db": "NCH_QA_MSCRM"
+    },
+    "preprod": {
+        "server": "preprodca.headquarters.newcenturyhealth.com",
+        "db": "NCH_Preprod_MSCRM"
+    },
+    "prod": {
+        "server": "sqlcore.headquarters.newcenturyhealth.com",
+        "db": "Carepro_MSCRM"
+    }
+}

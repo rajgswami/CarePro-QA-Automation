@@ -1,0 +1,59 @@
+DECLARE @dtToday DATETIME = GETUTCDATE();
+ 
+WITH RankedPractices
+AS (SELECT upa.UserPracticeAffiliationId,
+           a.Name,
+           LTRIM(STUFF(
+                 (
+                     SELECT DISTINCT
+                            ', ' + CAST(Address1_StateOrProvince AS VARCHAR(10))
+                     FROM dbo.Account a2 WITH (NOLOCK)
+                         JOIN dbo.carepro_affiliationBase af WITH (NOLOCK)
+                             ON af.carepro_PracticeId = a2.AccountId
+                     WHERE a.accountID IN (a2.accountID, a2.parentAccountID)
+                           AND af.carepro_EffectiveTo >= @dtToday
+                     FOR XML PATH('')
+                 ),
+                 1,
+                 1,
+                 ''
+                      )
+                ) AS States,
+           u.ContactId,
+           u.carepro_PortalLogin AS UserName,
+           u.FirstName AS UserFirstName,
+           u.LastName AS UserLastName,
+           u.Telephone1 AS UserPhone,
+           u.carepro_Ext AS UserPhoneExt,
+           u.EMailAddress1 AS UserEmail,
+           u.Fax AS UserFax,
+           ISNULL(pr.ManagerFirstName, '') AS ManagerFirstName,
+           ISNULL(pr.ManagerLastName, '') AS ManagerLastName,
+           ISNULL(pr.ManagerPhoneNumber, '') AS ManagerPhone,
+           ISNULL(pr.ManagerPhoneExtension, '') AS ManagerPhoneExt,
+           ISNULL(pr.ManagerEmail, '') AS ManagerEmail,
+           ISNULL(pr.ManagerFaxNumber, '') AS ManagerFax,
+           s.carepro_name AS Specialty,
+           a.carepro_TaxID AS Tin,
+           a.Name AS Practice,
+           upa.CreatedOn AS DateSubmitted,
+           ROW_NUMBER() OVER (PARTITION BY upa.UserPracticeAffiliationId ORDER BY upa.CreatedOn) AS RowNum
+    FROM carepro.UserPracticeAffiliation upa WITH (NOLOCK)
+        LEFT JOIN dbo.carepro_requesttype s WITH (NOLOCK)
+            ON s.carepro_requesttypeId = upa.SpecialtyId
+        JOIN dbo.Account a WITH (NOLOCK)
+            ON upa.PracticeId = a.AccountId
+        JOIN dbo.ContactBase u WITH (NOLOCK)
+            ON u.ContactId = upa.UserContactId
+        LEFT JOIN dbo.carepro_practiceadministratorBase pab WITH (NOLOCK)
+            ON pab.carepro_Practiceid = upa.PracticeId
+         LEFT JOIN carepro.ProvisioningRequest pr WITH (NOLOCK)
+            ON pr.ProvisioningRequestId =  upa.ProvisioningRequestId
+    WHERE upa.UserAccessRoleId = '37833215-366D-46B8-A26E-50116C0DA225'
+          AND @dtToday
+          BETWEEN upa.EffectiveFrom AND upa.EffectiveTo)
+SELECT *
+FROM RankedPractices
+WHERE RowNum = 1
+ORDER BY RankedPractices.DateSubmitted,
+         RankedPractices.UserName;

@@ -1,0 +1,34 @@
+{
+    "mainPage": {
+        "paths": [
+            "#Name", 
+            "#Status", 
+            "#isGenomicsSelect", 
+            "#RequestAccessType",
+            "#DynamicCategory",
+            "#PrimaryService",
+            "#Specialty",
+            "#Diagnosis",
+            "#isCatchAllRuleSelect",
+            "#RuleType",
+            "#Network",
+            "#isCellularTherapySelect",
+            "#Payer",
+            "#Date",
+            "#EligibilityType",
+            "#searchRuleButton"
+        ]
+        ,
+        "Cardiology": [true, true, false, true, false, true, true, true, true, false, true, false, true, true, true, true],
+        "Imaging": [true, true, false, true, false, false, true, true, false, false, true, false, true, true, true, true],
+        "Oncology":[true, true, true, true, false, false, true, true, false, true, true, true, true, true, true, true],
+        "Radiation Oncology": [true, true, false, true, false, false, true, true, false, false, true, false, true, true, true, true],
+        "Surgical Oncology": [true, true, false, true, false, false, true, true, false, false, true, false, true, true, true, true],
+        "Urology": [true, true, false, true, false, false, true, true, false, false, true, false, true, true, true, true]
+    },
+    "ruleCreatePage": {
+        "paths": [
+            "//select[contains(@data-bind,'AvailableRequestType')]"
+        ]
+    }
+}

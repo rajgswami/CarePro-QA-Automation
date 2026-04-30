@@ -1,0 +1,7 @@
+{
+    "Radiation Oncology": "Specialty,ICD Restriction,ICD Action,Procedure Restrictions,Procedure Restriction Action,SupportedScopeId",
+    "Oncology": "Specialty,ICD Restriction,ICD Action,Medication Restrictions,Medication Restriction Action,Part D Restrictions,Part D Action,SupportedScopeId",
+    "Cardiology": "Specialty,ICD Restriction,ICD Action,Procedure Restrictions,Procedure Restriction Action,SupportedScopeId",
+    "Surgical Oncology": "Specialty,ICD Restriction,ICD Action,Procedure Restrictions,Procedure Restriction Action,SupportedScopeId",
+    "common": ""
+}

@@ -1,0 +1,7 @@
+{
+    "Radiation Oncology": "Payer Name,Network Name,Risk,Pediatric,Adult Min Age In Years,Specialty,POS Facility,Practice Match,Provider Match,Diagnosis Code Match,Procedure Match,WorkflowConfigId",
+    "Oncology": "Payer Name,Network Name,Risk,Pediatric,Adult Min Age In Years,Specialty,POS Facility,Practice Match,Provider Match,Diagnosis Code Match,Medication Match,Dose Match,DFU Match,WorkflowConfigId",
+    "Cardiology": "Payer Name,Network Name,Risk,Pediatric,Adult Min Age In Years,Specialty,POS Facility,Practice Match,Provider Match,Diagnosis Code Match,Procedure Match,WorkflowConfigId",
+    "Surgical Oncology": "Payer Name,Network Name,Risk,Is Retro In Scope,Retro Day Limit,Pediatric,Adult Min Age In Years,Specialty,Auth Duration Months,POS Facility,Clinical Trial,Practice Match,Provider Match,Diagnosis Code Match",
+    "common": "Payer Name,Network Name,Risk,Pediatric,Adult Min Age In Years,Specialty,POS Facility,Practice Match,Provider Match,Diagnosis Code Match,Procedure Match,WorkflowConfigId"
+}

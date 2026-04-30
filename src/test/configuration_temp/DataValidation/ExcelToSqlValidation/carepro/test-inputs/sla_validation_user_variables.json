@@ -1,0 +1,6 @@
+{
+    "env": "qa",
+    "requirement_file": "BSC CA TAT SLA Grid 10.14.25.xlsx",
+    "use_file_selector": false,
+    "skip_data_comparison": false
+}

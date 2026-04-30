@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+        <soapenv:Header/>
+            <soapenv:Body>
+                <tem:VoidServiceRequestByAuthorizationRequestName>
+                    <!--Optional:-->
+                    <tem:authorizationRequestName>#(authReqName)</tem:authorizationRequestName>
+                </tem:VoidServiceRequestByAuthorizationRequestName>
+        </soapenv:Body>
+    </soapenv:Envelope>

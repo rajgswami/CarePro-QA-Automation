@@ -1,0 +1,12 @@
+{
+    "effective_date": "11/01/2025",
+    "env": "qa",
+    "multiple_networks": false,
+    "requirement_file": "Updated_Molina CT MCR_ReportTracking_10272025.xlsm",
+    "specialty": {
+        "cardiology": false,
+        "oncology": true,
+        "radiation_oncology": true
+    },
+    "use_file_selector": false
+}

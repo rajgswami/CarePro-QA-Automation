@@ -1,0 +1,9 @@
+{
+    "txtField":{
+        "providerTxtField":"h2[id = '<replace>']~div input[id *= 'ProviderName']"
+    },
+    "loader": "div[class = 'k-loading-image']",
+    "popUpBtn": "//span[text()='<replace>']/ancestor::button",
+    "loggedInUserName":"div[data-bind *= 'ContactName'] span[data-bind *= 'displayName']",
+    "selectedSpecialty":"table select[ng-model *= 'SelectedSpecialty'] option"
+}

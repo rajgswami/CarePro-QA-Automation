@@ -1,0 +1,92 @@
+parameters:
+  - name: mavenCommand
+    type: string
+    default: mvn clean test -Dkarate.options="--tags @NoTouch -T 5" -Dtest=TestRunner "-Dkarate.config.dir=classpath:CarePro/" -Dremote=true -Dkarate.env=pte
+  - name: emailSendList
+    type: string
+    default: BHShah@evolent.com;NGhosh@evolent.com;AZope@evolent.com;oadatepe@evolent.com;SGounder@evolent.com
+
+trigger: none
+
+# schedules:
+# - cron: '00 5 * * *'
+#   displayName: Daily Test Run
+#   branches:
+#     include:
+#     - main
+#   always: true
+
+jobs:
+- job: CarePro_Test_Automation
+  timeoutInMinutes: 360
+  pool:
+    name: Automation_Regression_Suite
+    timeoutInMinutes: 360
+  steps:
+  - task: replacetokens@5
+    inputs:
+      rootDirectory: 'src/test/java/CarePro'
+      targetFiles: '**/*.js'
+      encoding: 'auto'
+      tokenPattern: 'rm'
+      writeBOM: true
+      actionOnMissing: 'warn'
+      keepToken: false
+      actionOnNoFiles: 'continue'
+      enableTransforms: false
+      enableRecursion: false
+      useLegacyPattern: false
+      enableTelemetry: true
+  - task: NodeTool@0
+    displayName: 'Nodejs 18.12.1'
+    inputs:
+      versionSpec: 18.12.1
+
+  - script: |
+      cd  $(System.DefaultWorkingDirectory)
+      echo  %MAVEN_HOME% 
+      ${{ parameters.mavenCommand }}
+    displayName: 'Execute tests using maven command'
+    timeoutInMinutes: 360
+
+  - script: |
+      cd  $(System.DefaultWorkingDirectory)/src/test/resources
+      npm install cucumber-html-reporter jszip
+    displayName: 'Install npm dependencies'
+    timeoutInMinutes: 120
+
+  - task: MaciejMaciejewski.azure-pipelines-cucumber.PublishCucumberReport.PublishCucumberReport@1
+    displayName: 'Publish Cucumber Test Report'
+    inputs:
+      jsonDir: '$(System.DefaultWorkingDirectory)/target/karate-reports'
+      outputPath: '$(System.DefaultWorkingDirectory)/target/cucumber-html-reports'
+      name: 'CarePro-Automation-Test-Report'
+      title: 'CarePro-Automation-Test-Report '
+    condition: succeededOrFailed()
+
+  - script: |
+      cd  $(System.DefaultWorkingDirectory)/src/test/resources
+      node index.js $(System.DefaultWorkingDirectory) Provider&UMPortal pte Chrome
+      cd  $(System.DefaultWorkingDirectory)/target/cucumber-html-reports
+      dir
+    displayName: 'Node - Generate CarePro_Automation_PTE report'
+    timeoutInMinutes: 120
+
+  - task: rvo.SendEmailTask.send-email-build-task.SendEmail@1
+    displayName: 'Send an email with subject Test Execution Summary - CarePro PTE'
+    inputs:
+      To: 'SGounder@evolent.com'
+      CC: ${{ parameters.emailSendList }}
+      From: 'tenantAdmin@evolenthealth.com'
+      Subject: 'Test Execution Summary - CarePro - PTE'
+      Body: |
+        Please Refer PTE Environment Test Result at
+        http://tfsnv1:8080/tfs/NCH_Engineering/CarePro/_build/results?buildId=$(Build.BuildId)&view=MaciejMaciejewski.azure-pipelines-cucumber.build-cucumber-tab
+      AddAttachment: false
+      Attachment: '$(System.DefaultWorkingDirectory)/target/cucumber-html-reports/CarePro_Automation_PTE.html'
+      SmtpServer: 'ase1cp-itmg-001.corp.evolenthealth.com'
+      SmtpPort: 25
+      SmtpUsername: 'tenantAdmin@evolenthealth.com'
+      SmtpPassword: '$( emailpassword)'
+      UseSSL: false
+    condition: succeededOrFailed()

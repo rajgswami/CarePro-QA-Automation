@@ -1,0 +1,14 @@
+{
+    "dev": {
+        "server": "Nile-d.specialtycare.corp.evolenthealth.com",
+        "db": "niacore"
+    },
+    "qa": {
+        "server": "nile-s.specialtycare.corp.evolenthealth.com",
+        "db": "niacore"
+    },
+    "prod": {
+        "server": "nile-r1.specialtycare.corp.evolenthealth.com",
+        "db": "niacore"
+    }
+}

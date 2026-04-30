@@ -1,0 +1,20 @@
+{
+    "get_login_user_data":"declare @currentdate datetime set @currentdate=GETUTCDATE() select top 1  c.carepro_PortalLogin as LoginCredentialName,c.fullname  ,cpu.carepro_ContactIdName  as LoggedInUserLableName, carepro_portalprofileroleidname as PortalName from Contactbase c left  join  carepro_portaluser  cpu with (nolock) on (c.ContactId = cpu.carepro_ContactId)  where  cpu.carepro_EffectiveFrom <= @currentdate and cpu.carepro_EffectiveTo >= @currentdate and c.carepro_PortalLogin = '<LOGINNAME>'",
+   
+    "get_um_cardiology_pendreview_auth_creation":"SELECT * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Cardiology Pend Review Auth Creation'",
+    
+    "get_um_cardiology_approved_auth_creation":"SELECT * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Cardiology Approved Auth Creation'",
+    
+    "get_um_oncology_pendreview_auth_creation":"SELECT * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Medical Oncology Pend Review Auth Creation'",
+
+    "get_um_oncology_approved_auth_creation_static":"SELECT * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Medical Oncology Approved Auth Creation'",
+
+    "get_um_radonc_approved_auth_creation":"SELECT * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Radiation Oncology Approved Auth Creation'",
+    
+    "get_um_radonc_pendreview_auth_creation":"SELECT * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Radiation Oncology Pend Review Auth Creation'",
+
+    "get_um_surgoncapproved_auth_creation_data":"SELECT MemberId AS PatientMemberID, * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Surgical Oncology Approved Auth Creation'",
+
+    "get_um_surgoncpendreview_auth_creation_data":"SELECT MemberId AS PatientMemberID, * FROM [NCH_QA_MSCRM_Stage].[dbo].[Implementation_Automation_Data] WITH (NOLOCK) WHERE Implementation_Automation_Data_Name = 'UM Portal Surgical Oncology Pend Review Auth Creation'"
+   
+}

@@ -1,0 +1,23 @@
+{
+    "user": {
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "#(generatedEmail)",
+        "phoneNumber": "1234567890",
+        "phoneExtension": null,
+        "faxNumber": null
+    },
+    "manager": {
+        "firstName": "Alice",
+        "lastName": "Doe",
+        "email": "adoe@anyemail.com",
+        "phoneNumber": "1234567890",
+        "phoneExtension": null,
+        "faxNumber": null
+    },
+    "tins": [
+        "05-1020244",
+        "05-1020241"
+    ],
+    "isSelfRegistered": true
+}

@@ -1,0 +1,17 @@
+{
+    "txtField":{
+        "providerTxtField":"h2[id = '<replace>']~div input[id *= 'ProviderName']"
+    },
+    "loader": "div[class = 'k-loading-image']",
+    "popUpBtn": "//span[text()='<replace>']/ancestor::button",
+    "loggedInUserName":"div[data-bind *= 'ContactName'] span[data-bind *= 'displayName']",
+    "savepopup":"div[id = 'divSaveReasons'] ~ div button",
+    "selectedPracticeId":"select[name *='<replace>'] option[selected ='selected']",
+    "referralAuthTxt":"div[class = 'divResult'] b:nth-of-type(2)",
+    "referredSpecialist":"ul[id='<replace>'] li",
+    "memberNotificationName":"//td[contains(text(),'Member Notification')]/..//a",
+    "providerNotificationName":"//td[contains(text(),'Approval Provider Notification')]/..//a",
+    "workOnBtn":"//a[contains(text(),'<replace>')]/../../following-sibling::td/button",
+    "memberNotificationForADAuth":"//td[contains(text(),'AD Patient Notification')]/..//a",
+    "providerNotificationNameForADAuth":"//td[contains(text(),'AD Provider Notification')]/..//a"
+}

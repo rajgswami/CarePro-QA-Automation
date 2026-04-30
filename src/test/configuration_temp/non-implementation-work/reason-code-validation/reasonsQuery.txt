@@ -1,0 +1,18 @@
+select ReasonCode
+, ToStatus, FromStatus
+,carepro_eligibilitytypename
+, carepro_isgenomicsname,carepro_isoutofnetworkname
+,carepro_isoutofnetworkservicingprovidername, carepro_isoutofnetworkfacilityname, carepro_isparticipatingname
+,carepro_IsGDMT, carepro_isleveldpathwaytiername, carepro_iscellulartherapyname, carepro_isadministrativeradname
+,carepro_grouporder, carepro_order
+,carepro_availableactionstatusreasoncodeId
+,carepro_AvailableActionToStatusReasonCodeId
+, null as isMatched
+from {}
+where Payers in ('All Payer' , '{}')
+and Specialty in ('All Specialties', '{}')
+and AvailableAction = '{}'
+order by ReasonCode, ToStatus, FromStatus, carepro_eligibilitytypename, carepro_isgenomicsname,carepro_isoutofnetworkname
+,carepro_isoutofnetworkservicingprovidername, carepro_isoutofnetworkfacilityname, carepro_isparticipatingname
+,carepro_IsGDMT, carepro_isleveldpathwaytiername, carepro_iscellulartherapyname, carepro_isadministrativeradname
+,carepro_grouporder, carepro_order;

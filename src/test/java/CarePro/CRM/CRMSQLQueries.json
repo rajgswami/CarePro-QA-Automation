@@ -1,0 +1,3 @@
+{
+    "get_authReq_status":"select distinct ar.carepro_name as AuthId,ar.statuscode as AuthStatus from carepro_authrequest ar join carepro_authrequestalert aa on (ar.carepro_authrequestId=aa.carepro_AuthRequestId) where ar.carepro_name = '<REFNUM>'"
+}

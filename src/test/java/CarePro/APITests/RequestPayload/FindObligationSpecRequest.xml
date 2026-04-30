@@ -1,0 +1,22 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:car="http://schemas.datacontract.org/2004/07/CarePro.Domain">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:FindObligationSpec>
+         <!--Optional:-->
+         <tem:request>
+            <car:_x003C_DayType_x003E_k__BackingField>#(DayType)</car:_x003C_DayType_x003E_k__BackingField>
+            <car:_x003C_EligibilityType_x003E_k__BackingField>#(EligibilityType)</car:_x003C_EligibilityType_x003E_k__BackingField>
+            <car:_x003C_HasAjMed_x003E_k__BackingField>#(HasAJMed)</car:_x003C_HasAjMed_x003E_k__BackingField>
+            <car:_x003C_HasBothPartBAndPartD_x003E_k__BackingField>#(HasBothPartBAndPartD)</car:_x003C_HasBothPartBAndPartD_x003E_k__BackingField>
+            <car:_x003C_IsOutOfNetworkFacility_x003E_k__BackingField>#(IsOutOfNetworkFacility)</car:_x003C_IsOutOfNetworkFacility_x003E_k__BackingField>
+            <car:_x003C_IsOutOfNetworkRequestingProvider_x003E_k__BackingField>#(IsOutOfNetworkRequestingProvider)</car:_x003C_IsOutOfNetworkRequestingProvider_x003E_k__BackingField>
+            <car:_x003C_IsOutOfNetworkServicingProvider_x003E_k__BackingField>#(IsOutOfNetworkServicingProvider)</car:_x003C_IsOutOfNetworkServicingProvider_x003E_k__BackingField>
+            <car:_x003C_ObligationId_x003E_k__BackingField>#(ObligationId)</car:_x003C_ObligationId_x003E_k__BackingField>
+            <car:_x003C_ObligationSpecType_x003E_k__BackingField>#(ObligationSpecType)</car:_x003C_ObligationSpecType_x003E_k__BackingField>
+            <car:_x003C_ObligationType_x003E_k__BackingField>#(ObligationType)</car:_x003C_ObligationType_x003E_k__BackingField>
+            <car:_x003C_PlaceOfServiceType_x003E_k__BackingField>#(PlaceOfServiceType)</car:_x003C_PlaceOfServiceType_x003E_k__BackingField>
+            <car:_x003C_RecipientType_x003E_k__BackingField>#(RecipientType)</car:_x003C_RecipientType_x003E_k__BackingField>
+         </tem:request>
+      </tem:FindObligationSpec>
+   </soapenv:Body>
+</soapenv:Envelope>

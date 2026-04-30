@@ -1,0 +1,4 @@
+{  
+    "get_auth_ar_details":"select top 10 carepro_name as ar, * from dbo.carepro_authrequest where carepro_OriginatingServiceRequestId = '<AUTH_ID>'",
+    "get_logging_message_details":"SELECT TOP 100 * FROM dbo.CarePro WHERE [Date] >= 'CURRENT_DATE' AND [Message] LIKE '%skipped processing this document.%' ORDER BY [Date] DESC;"
+}

@@ -1,0 +1,22 @@
+{
+    "user": { 
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "#(generatedEmail)",
+        "phoneNumber": "7081234567",
+        "phoneExtension": "#(extention)",
+        "faxNumber": "#(faxNumber)",
+        "specialtyId": "9F95DD7C-2D1D-EB11-A2DB-005056859D98"
+    },
+    "manager": {
+        "firstName": "Alice",
+        "lastName": "Doe",
+        "email": "adoe@anyemail.com",
+        "phoneNumber": "1234567890",
+        "phoneExtension": "#(extention)",
+        "faxNumber": "#(faxNumber)"
+    },
+    "tins": ["#(tin)"
+    ],
+    "isSelfRegistered": true
+}

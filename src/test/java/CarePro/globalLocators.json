@@ -1,0 +1,167 @@
+{
+    "a":{
+        "txt":"{a}<replace>",
+        "partTxt":"{^a}<replace>",
+        "class":"a[class = <replace>]",
+        "partClass":"a[class *= <replace>]",
+        "actionname":"a[data-actionname = '<replace>']",
+        "activityname":"a[data-activityname = '<replace>']",
+        "id":"a[id = '<replace>']",
+        "title":"a[title = '<replace>']",
+        "sendtoName":"a[data-assignmentname = '<replace>']",
+        "href":"a[href = '<replace>']"
+    },
+    "button":{
+        "partId":"button[id *= '<replace>']",
+        "txt":"{button}<replace>",
+        "id":"button[id = <replace>]",
+        "class":"button[class = <replace>]",
+        "target":"button[data-target = <replace>]",
+        "partTarget":"button[data-target *= '<replace>']",
+        "type":"button[type *= '<replace>']",
+        "partClass":"button[class *= '<replace>']",
+        "title":"button[title = '<replace>']",
+        "partData":"button[data-bind *= '<replace>']",
+        "partTxt":"{^button}<replace>"
+    },
+    "label":{
+        "id":"label[id = <replace>]",
+        "txt":"{label}<replace>",
+        "partClass":"label[class *= '<replace>']",
+        "checkboxitemvalue":"label[checkboxitemvalue = '<replace>']",
+        "partTxt":"{^label}<replace>"
+    },
+    "td":{
+        "partTxt":"{^td}<replace>",
+        "partName":"td[name *= '<replace>']",
+        "class":"td[class = <replace>]",
+        "txt":"{td}<replace>",
+        "partClass":"td[class *= '<replace>']"
+    },
+    "input":{
+        "txt":"{input}<replace>",
+        "partTxt":"{^input}<replace>",
+        "name":"input[name = '<replace>']",
+        "type":"input[type = '<replace>']",
+        "partName":"input[name *= '<replace>']",
+        "value":"input[value = '<replace>']",
+        "partValue":"input[value *= '<replace>']",
+        "placeholder":"input[placeholder='<replace>']",
+        "id":"input[id = '<replace>']",
+        "partId":"input[id *= '<replace>']",
+        "partClass":"input[class *= '<replace>']",
+        "ngmodel":"input[ng-model *= '<replace>']",
+        "databind":"input[data-bind = '<replace>'"
+    },
+    "li":{
+        "txt":"{li}<replace>",
+        "id":"li[id = '<replace>']",
+        "class":"li[class = '<replace>']",
+        "partTxt":"{^li}<replace>",
+        "partClass":"li[class *= '<replace>']"
+    },
+    "img":{
+        "txt":"{img}<replace>",
+        "id":"img[id = <replace>]",
+        "partTxt":"{^img}<replace>"
+    },
+    "strong":{
+        "txt":"{strong}<replace>",
+        "id":"strong[id = <replace>]",
+        "partTxt":"{^strong}<replace>"
+    },
+    "span":{
+        "txt":"{span}<replace>",
+        "id":"span[id = '<replace>']",
+        "partId":"span[id *= '<replace>']",
+        "class":"span[class = '<replace>']",
+        "partTxt":"{^span}<replace>",
+        "partClass":"span[class *= '<replace>']"
+    },
+    "div":{
+        "id": "div[id = '<replace>']",
+        "txt":"{div}<replace>",
+        "partId": "div[id *= '<replace>']",
+        "class":"div[class = <replace>]",
+        "partTxt":"{^div}<replace>",
+        "partClass":"div[class *= '<replace>']"
+
+    },
+    "select":{
+        "partName":"select[name *= '<replace>']",
+        "class":"select[class = <replace>]",
+        "txt":"{select}<replace>",
+        "partTxt":"{^select}<replace>",
+        "id":"select[id = <replace>]",
+        "data-medids":"select[data-medids = <replace>]",
+        "name":"select[name = <replace>]",
+        "ng_model":"select[ng-model = '<replace>']",
+        "partngmodel":"select[ng-model *= '<replace>']",
+        "partData":"select[data-bind *= '<replace>']",
+        "ngmodel":"select[ng-model = '<replace>']",
+        "partId": "Select[id *= '<replace>']"
+    },
+    "tblCell":{
+        "partTxt":"{^td}<replace>"
+    },
+    "tr":{
+        "serviceitemtype":"tbody tr[serviceitemtype = '<replace>']",
+        "class":"tr[class = <replace>]",
+        "documentid":"tr[documentid = <replace>]",
+        "txt":"{tr}<replace>",
+        "id":"tr[id = <replace>]",
+        "acttype":"tr[data-acttype = <replace>]",
+        "filename":"tr[filename = <replace>]"
+    },
+    "textarea":{
+        "name":"textarea[name = <replace>]",
+        "id":"textarea[id = <replace>]",
+        "partName":"textarea[name *= <replace>]"
+    },
+    "tag":{
+        "strong":"//strong"
+    },
+    "iframe":{
+        "name":"iframe[name='<replace>']",
+        "title":"iframe[title='<replace>']"
+    },
+    "option":{
+        "partTxt":"{^option}<replace>",
+        "txt":"{option}<replace>",
+        "ng_repeat":"option[ng-repeat='<replace>']",
+        "ng_repeat_part":"option[ng-repeat*='<replace>']"
+    },
+    "h2":{
+        "txt":"{h2}<replace>",
+        "id": "h2[id = '<replace>']"
+
+    },
+    "p":{
+        "txt":"{p}<replace>",
+        "partTxt":"{p}<replace>"
+    },
+    "b":{
+        "txt":"{b}<replace>",
+        "partTxt":"{b}<replace>"
+    },
+    "th":{
+        "data_title":"th[data-title = '<replace>']",
+        "data_field":"th[data-field = '<replace>']"
+    },
+    "h3":{
+        "partClass":"h3[class *= '<replace>']",
+        "aria-expanded":"h3[aria-expanded = '<replace>']",
+        "txt":"{h3}<replace>"
+    },
+    "h1":{
+        "txt":"{h1}<replace>"
+    },
+    "u":{
+        "txt":"{u}<replace>"
+    },
+    "role":{
+        "option":"[role = '<replace>']",
+        "partOption":"[role *= '<replace>']"
+    }
+    
+}

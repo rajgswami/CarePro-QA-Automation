@@ -1,0 +1,9 @@
+{
+    "approvalRequests": [
+        {
+            "roleId": "#(roleAssignment)",
+            "userPracticeAffiliationId": "#(userAffiliation)"
+        }
+    ],
+    "approvedByUserId": "5D6F7BAA-4011-EF11-A304-0050568538FF"
+}

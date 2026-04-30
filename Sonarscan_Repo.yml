@@ -1,0 +1,24 @@
+name: Pre-Build Checks-SQ
+on:
+  push:
+    branches:
+    - main
+    - Release-*
+  pull_request:
+    types:
+      - opened    # Trigger on PR creation
+      - reopened  # Trigger if a closed PR is reopened
+      - synchronize # Trigger when new commits are pushed to the PR
+  workflow_dispatch:
+jobs:
+  SonarQube-Scan:
+    uses: evolent-platform/reusable-workflows/.github/workflows/sonarqube-ci.yaml@main
+    secrets: inherit
+    with:
+      github_build_url: ${{ github.event.pull_request.html_url }}
+      branch_name: ${{ github.head_ref || github.ref_name }}
+      github_base_ref: ${{ github.base_ref }}
+      github_repository_name: ${{ github.repository }}
+      github_organization_name: ${{ github.repository_owner }}
+      github_event_name: ${{ github.event_name }}
+      github_sha: ${{ github.sha}}

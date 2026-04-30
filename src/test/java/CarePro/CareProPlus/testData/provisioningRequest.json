@@ -1,0 +1,27 @@
+{
+    "user": {
+        "firstName": "#(fName)",
+        "lastName": "#(lName)",
+        "email": "#(generatedEmail)",
+        "phoneNumber": "7081234569",
+        "phoneExtension": null,
+        "faxNumber": "9876543210"
+    },
+    "manager": {
+        "firstName": "Alice",
+        "lastName": "Doe",
+        "email": "adoe@anyemail.com",
+        "phoneNumber": "1234567890",
+        "phoneExtension": null,
+        "faxNumber": "9876543210"
+    },
+    "tins": [
+        "#(taxId)"
+    ],
+    "isSelfRegistered": false,
+    "runDetails": {
+        "runId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "bulkFileName": "AutomationProvisioningApiTest",
+        "bulkRowNumber": 1
+    }
+}
